@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Politika i gospodarstvo — Kviz državne mature</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e9f1f4;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-soft: #fdf1f0;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --on-positive: #ffffff;
+      --positive-soft: #eaf4ef;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'Geist Mono', ui-monospace, monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--outline-control);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Header */
+    .dossier-header {
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+      line-height: 1.45;
+    }
+
+    /* Live Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .metric-card {
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .metric-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Controls Bar */
+    .controls-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .select-input, .text-input {
+      width: 100%;
+      min-height: 44px;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .select-input:hover, .text-input:hover {
+      border-color: var(--outline);
+    }
+
+    .controls-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-control);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn-accent {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-accent:hover:not(:disabled) {
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .btn-danger-outline {
+      background-color: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--error-soft);
+    }
+    .btn-active-toggle {
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Main Asymmetric Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Question Stage */
+    .question-card {
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .question-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .question-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .topic-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .status-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .status-neutral {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-selected {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .status-correct {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .status-wrong {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    .question-text {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-control);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--badge-radius);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .option-copy {
+      font-size: var(--body-size);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .option-marker {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Option States (no border-width shift, use box-shadow + background) */
+    .option-btn.is-selected {
+      background-color: var(--secondary-soft);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+    .option-btn.is-selected .option-letter {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .option-btn.is-correct {
+      background-color: var(--positive-soft);
+      border-color: var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background-color: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+    .option-btn.is-correct .option-marker {
+      color: var(--positive);
+    }
+
+    .option-btn.is-wrong {
+      background-color: var(--error-soft);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .option-btn.is-wrong .option-marker {
+      color: var(--error);
+    }
+
+    /* Explanation Box */
+    .feedback-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .feedback-box.is-correct {
+      background: var(--positive-soft);
+      border-top-color: var(--positive);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-soft);
+      border-top-color: var(--error);
+    }
+    .feedback-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .feedback-box.is-correct .feedback-heading { color: var(--positive); }
+    .feedback-box.is-wrong .feedback-heading { color: var(--error); }
+    .feedback-body {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* Short Answer Mode */
+    .short-answer-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .short-answer-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .key-reveal-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .official-key-value {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Stage Footer Navigation */
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: var(--space-xs);
+    }
+    .nav-tile {
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .nav-tile:hover {
+      border-color: var(--outline);
+    }
+    .nav-tile.is-current {
+      box-shadow: inset 0 0 0 2px var(--primary);
+      border-color: var(--primary);
+    }
+    .nav-tile.is-selected {
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .nav-tile.is-correct {
+      background-color: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+    .nav-tile.is-wrong {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dot-neutral { background: var(--surface-container-low); border: 1px solid var(--outline-variant); }
+    .dot-selected { background: var(--secondary-soft); border: 1px solid var(--secondary); }
+    .dot-correct { background: var(--positive); }
+    .dot-wrong { background: var(--error); }
+
+    .shortcut-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .kbd {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-control);
+      padding: 1px 5px;
+      border-radius: var(--badge-radius);
+      color: var(--on-surface);
+    }
+
+    /* Final Results View */
+    .results-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .results-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .score-callout {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-right: var(--space-lg);
+      border-right: var(--card-border);
+    }
+    .score-big {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .grade-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      margin-top: var(--space-xs);
+    }
+    .topic-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .topic-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .topic-bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+    }
+    .topic-bar-name {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .topic-bar-stat {
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .topic-bar-track {
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .topic-bar-fill {
+      height: 100%;
+      border-radius: var(--badge-radius);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .fill-data-1 { background: var(--data-1); }
+    .fill-data-2 { background: var(--data-2); }
+    .fill-data-3 { background: var(--data-3); }
+    .fill-data-4 { background: var(--data-4); }
+
+    /* Review List */
+    .review-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .review-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+    }
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .review-item {
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-left: 4px solid var(--outline-variant);
+    }
+    .review-item.is-correct { border-left-color: var(--positive); }
+    .review-item.is-wrong { border-left-color: var(--error); }
+    .review-item.is-unanswered { border-left-color: var(--data-context); }
+
+    .review-q-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .review-answers {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: var(--body-size);
+    }
+    .review-ans-line { margin: 0; }
+    .txt-correct { color: var(--positive); font-weight: 600; }
+    .txt-wrong { color: var(--error); font-weight: 600; }
+    .txt-muted { color: var(--on-surface-variant); }
+
+    /* Inline Message Banner */
+    .inline-notice {
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Container & Mobile Responsiveness */
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .results-hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .score-callout {
+        border-right: 0;
+        border-bottom: var(--card-border);
+        padding-right: 0;
+        padding-bottom: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+      .controls-panel {
+        padding: var(--space-md);
+      }
+      .short-answer-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Državna matura · PiG</span>
+          <span class="dossier-meta">Cjelina 01 · Od 2021. · 41 višestruki izbor + 18 kratkih odgovora</span>
+        </div>
+        <span class="dossier-meta" id="mode-indicator-badge">Višestruki izbor</span>
+      </div>
+      <h1 class="title">Politika, političko djelovanje i politička utakmica</h1>
+      <p class="standfirst">Interaktivni ispitni kviz iz predmeta Politika i gospodarstvo i Građanskoga odgoja s trenutnom ili završnom provjerom odgovora, obrazloženjima pojmova i analizom konačnoga rezultata.</p>
+    </header>
+
+    <!-- Live Metrics -->
+    <section class="metrics-strip" aria-label="Trenutni pokazatelji napretka">
+      <div class="figure-card metric-card">
+        <span class="metric-label">Riješeno pitanja</span>
+        <span class="metric-value" id="metric-answered">0 / 41</span>
+        <span class="metric-sub" id="metric-progress-pct">0% dovršeno</span>
+      </div>
+      <div class="figure-card metric-card">
+        <span class="metric-label">Točni odgovori</span>
+        <span class="metric-value" id="metric-correct">0</span>
+        <span class="metric-sub" id="metric-accuracy">Točnost: —</span>
+      </div>
+      <div class="figure-card metric-card">
+        <span class="metric-label">Trenutni niz</span>
+        <span class="metric-value" id="metric-streak">0</span>
+        <span class="metric-sub" id="metric-best-streak">Najbolji niz: 0</span>
+      </div>
+      <div class="figure-card metric-card">
+        <span class="metric-label">Status provjere</span>
+        <span class="metric-value" id="metric-mode-label">Učenje</span>
+        <span class="metric-sub" id="metric-mode-sub">Odmah prikazuje točnost</span>
+      </div>
+    </section>
+
+    <!-- Quiz Configuration -->
+    <section class="controls-panel" aria-label="Postavke kviza">
+      <div class="controls-grid">
+        <div class="field-group">
+          <label class="field-label" for="select-format">Vrsta zadataka</label>
+          <select class="select-input" id="select-format" onchange="changeFormat(this.value)">
+            <option value="mcq">Višestruki izbor (41 pitanje)</option>
+            <option value="short">Kratki odgovori — samoprovjera (18 pitanja)</option>
+          </select>
+        </div>
+        <div class="field-group" id="group-topic">
+          <label class="field-label" for="select-topic">Tematska cjelina</label>
+          <select class="select-input" id="select-topic" onchange="applyFilters()">
+            <option value="sve">Sve teme (sva pitanja)</option>
+            <option value="politika">01 · Politika, moć i javne politike</option>
+            <option value="kultura">02 · Politička kultura i djelovanje</option>
+            <option value="pravna">03 · Pravna država i korupcija</option>
+            <option value="civilno">04 · Civilno društvo i lobiranje</option>
+          </select>
+        </div>
+        <div class="field-group" id="group-count">
+          <label class="field-label" for="select-count">Broj pitanja u setu</label>
+          <select class="select-input" id="select-count" onchange="applyFilters()">
+            <option value="all">Sva dostupna pitanja</option>
+            <option value="10">Brzi trening (10 pitanja)</option>
+            <option value="20">Srednji set (20 pitanja)</option>
+          </select>
+        </div>
+        <div class="field-group" id="group-eval-mode">
+          <label class="field-label" for="select-eval">Način provjere</label>
+          <select class="select-input" id="select-eval" onchange="changeEvalMode(this.value)">
+            <option value="instant">Trenutna provjera (odmah)</option>
+            <option value="exam">Ispitni način (provjera na kraju)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="controls-actions">
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-shuffle" onclick="toggleShuffle()">Izmiješaj pitanja</button>
+          <button type="button" class="btn btn-secondary" id="btn-view-results" onclick="showResultsView()">Prikaži rezultat</button>
+        </div>
+        <div class="btn-row">
+          <span class="inline-notice" id="status-notice" aria-live="polite"></span>
+          <button type="button" class="btn btn-danger-outline" id="btn-reset" onclick="handleResetClick(this)">Resetiraj napredak</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Quiz Workspace -->
+    <section class="workspace-grid" id="quiz-workspace">
+      <div class="figure-card question-card" id="question-stage">
+        <div class="question-meta-row">
+          <div class="question-meta-left">
+            <span class="index-badge" id="q-index-badge">01 / 41</span>
+            <span class="topic-tag" id="q-topic-tag">01 · Politika i javne politike</span>
+          </div>
+          <span class="status-chip status-neutral" id="q-status-chip">Nije odgovoreno</span>
+        </div>
+
+        <h2 class="question-text" id="q-text">Učitavanje pitanja…</h2>
+
+        <!-- Multiple Choice Container -->
+        <div class="options-list" id="mcq-options-container" role="radiogroup" aria-labelledby="q-text"></div>
+
+        <!-- Short Answer Container -->
+        <div class="short-answer-form hidden" id="short-answer-container">
+          <div class="field-group">
+            <label class="field-label" for="short-answer-input">Upiši odgovor (pojam iz gradiva)</label>
+            <div class="short-answer-row">
+              <input type="text" class="text-input" id="short-answer-input" placeholder="Npr. kohabitacija, peticija, sindikat…" onkeydown="handleShortKeydown(event)">
+              <button type="button" class="btn btn-primary" id="btn-check-short" onclick="checkShortAnswer()">Provjeri odgovor</button>
+            </div>
+          </div>
+          <div class="key-reveal-panel hidden" id="short-reveal-panel">
+            <span class="metric-label">Ključ odgovora iz izvora</span>
+            <div class="official-key-value" id="short-official-key"></div>
+            <p class="feedback-body" id="short-explanation"></p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" id="btn-mark-correct" onclick="selfMarkShort(true)">Priznaj kao točno</button>
+              <button type="button" class="btn btn-secondary" id="btn-mark-wrong" onclick="selfMarkShort(false)">Označi kao netočno</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback & Explanation Box -->
+        <div class="feedback-box hidden" id="feedback-box" aria-live="polite">
+          <div class="feedback-heading" id="feedback-heading"></div>
+          <p class="feedback-body" id="feedback-body"></p>
+        </div>
+
+        <!-- Stage Navigation -->
+        <div class="stage-footer">
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" id="btn-prev" onclick="navigateQuestion(-1)">← Prethodno</button>
+            <button type="button" class="btn btn-primary" id="btn-next" onclick="navigateQuestion(1)">Sljedeće →</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" id="btn-finish-quiz" onclick="finishAndShowResults()">Završi i prikaži rezultat</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Navigator -->
+      <aside class="sidebar-panel" aria-label="Navigacija kroz pitanja">
+        <div class="aside-box">
+          <div class="aside-title">
+            <span>Pregled pitanja</span>
+            <span id="nav-progress-text">0 / 41</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="nav-progress-bar"></div>
+          </div>
+          <div class="nav-grid" id="question-nav-grid"></div>
+          <div class="legend-list">
+            <span class="legend-item"><span class="legend-dot dot-neutral"></span> Neodgovoreno</span>
+            <span class="legend-item"><span class="legend-dot dot-selected"></span> Odabrano</span>
+            <span class="legend-item"><span class="legend-dot dot-correct"></span> Točno</span>
+            <span class="legend-item"><span class="legend-dot dot-wrong"></span> Netočno</span>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <p class="shortcut-hint">
+            <strong>Tipkovnički prečaci:</strong> tipke <span class="kbd">A</span> <span class="kbd">B</span> <span class="kbd">C</span> <span class="kbd">D</span> (ili <span class="kbd">1</span>–<span class="kbd">4</span>) odabiru odgovor, a strelice <span class="kbd">←</span> <span class="kbd">→</span> listaju pitanja.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Final Results View -->
+    <section class="results-section hidden" id="results-view" aria-label="Konačni rezultat kviza">
+      <div class="figure-card results-hero">
+        <div class="score-callout">
+          <span class="metric-label">Konačni rezultat seta</span>
+          <div class="score-big" id="res-score-big">0 / 41</div>
+          <div class="metric-sub" id="res-score-detail">Postotak uspješnosti: 0% · Neodgovoreno: 41</div>
+          <div class="grade-badge" id="res-grade-badge">Informativna ocjena: —</div>
+        </div>
+        <div class="topic-breakdown" id="res-topic-breakdown"></div>
+      </div>
+
+      <div class="controls-actions">
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="returnToQuiz()">← Natrag na pitanja</button>
+          <button type="button" class="btn btn-accent hidden" id="btn-retry-wrong" onclick="practiceWrongOnly()">Ponovi samo netočna pitanja</button>
+          <button type="button" class="btn btn-secondary" onclick="exportResultsCsv()">Izvezi rezultat (CSV)</button>
+        </div>
+        <div class="btn-row">
+          <select class="select-input" id="select-review-filter" aria-label="Filtriraj pregled odgovora" onchange="renderReviewList()">
+            <option value="all">Prikaži sva pitanja</option>
+            <option value="wrong">Samo netočni odgovori</option>
+            <option value="correct">Samo točni odgovori</option>
+            <option value="unanswered">Samo neodgovorena</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="review-header">
+        <h2 class="review-title">Detaljan pregled odgovora i obrazloženja</h2>
+        <span class="dossier-meta" id="review-count-meta">0 stavki</span>
+      </div>
+
+      <div class="review-list" id="review-list"></div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Izvor pitanja: Ispiti državne mature iz predmeta Politika i gospodarstvo (od 2021.), cjelina Politika, političko djelovanje i politička utakmica.</span>
+      <span>Napredak se sprema automatski kada je dostupno spremište aplikacije.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const TOPIC_LABELS = {
+      politika: `01 · Politika, moć i javne politike`,
+      kultura: `02 · Politička kultura i djelovanje`,
+      pravna: `03 · Pravna država i korupcija`,
+      civilno: `04 · Civilno društvo i lobiranje`
+    };
+
+    const TOPIC_FILL_CLASSES = {
+      politika: `fill-data-1`,
+      kultura: `fill-data-2`,
+      pravna: `fill-data-3`,
+      civilno: `fill-data-4`
+    };
+
+    const MCQ_QUESTIONS = [
+      {
+        id: 1,
+        tema: `politika`,
+        pitanje: `Koja se vrsta javne politike bavi provedbom kurikularne reforme?`,
+        opcije: [`vanjska`, `socijalna`, `ekološka`, `obrazovna`],
+        tocan: 3,
+        obrazlozenje: `Kurikularna reforma uređuje sadržaj, ishode i organizaciju nastave u školama, što je izravno područje obrazovne politike.`
+      },
+      {
+        id: 2,
+        tema: `politika`,
+        pitanje: `Koja od navedenih organizacija usmjerava svoje djelovanje prvenstveno na osvajanje vlasti?`,
+        opcije: [`sindikat radnika`, `politička stranka radnika`, `udruga nezaposlenih radnika`, `zaklada za jačanje zapošljavanja`],
+        tocan: 1,
+        obrazlozenje: `Političke stranke razlikuju se od interesnih skupina i udruga civilnoga društva po tome što im je glavni cilj sudjelovanje na izborima i osvajanje političke vlasti.`
+      },
+      {
+        id: 3,
+        tema: `politika`,
+        pitanje: `Španjolski predsjednik Francisco Franco preuzeo je vlast državnim udarom 1936. godine te zatim donio zakone na temelju kojih je vladao. Što karakterizira njegovu vlast?`,
+        opcije: [`legalnost i legitimnost`, `nedostatak i legitimnosti i legalnosti`, `legitimnost uz nedostatak legalnosti`, `legalnost uz nedostatak legitimnosti`],
+        tocan: 3,
+        obrazlozenje: `Vlast je uspostavljena nasilnim državnim udarom bez pristanka građana (nedostatak legitimnosti), ali je naknadno uokvirena zakonima koje je režim sam donio (formalna legalnost).`
+      },
+      {
+        id: 4,
+        tema: `politika`,
+        pitanje: `Kako se stječe puni politički autoritet?`,
+        opcije: [`legitimnošću i legalnošću`, `kandidaturom na izborima`, `držanjem političkoga govora`, `osnivanjem političke stranke`],
+        tocan: 0,
+        obrazlozenje: `Puni politički autoritet zahtijeva spoj legalnosti (vlast u skladu sa zakonom) i legitimnosti (prihvaćenost i opravdanost vlasti kod građana).`
+      },
+      {
+        id: 8,
+        tema: `civilno`,
+        pitanje: `Kako se naziva proces zagovaranja kojim se služe velika poduzeća kada pokušavaju utjecati na donošenje političkih odluka radi zaštite svojih interesa?`,
+        opcije: [`štrajk`, `prosvjed`, `lobiranje`, `udruživanje`],
+        tocan: 2,
+        obrazlozenje: `Lobiranje je organizirano zagovaranje i pokušaj utjecanja interesnih skupina ili poduzeća na donositelje političkih odluka u zakonodavnoj ili izvršnoj vlasti.`
+      },
+      {
+        id: 9,
+        tema: `politika`,
+        pitanje: `Gradska vlast ukinula je pronatalitetnu mjeru „roditelj odgajatelj” jer se pokazala neučinkovitom i vrlo skupom za gradski proračun pa traži alternativna rješenja. Koja od navedenih mjera za poboljšavanje pronatalitetne politike grada pripada mjerama socijalne politike?`,
+        opcije: [`izgradnja predškolskih ustanova`, `naručivanje novih školskih vozila`, `subvencioniranje naknada za dječji vrtić`, `podizanje spomen-ploče u čast dječjih prava`],
+        tocan: 2,
+        obrazlozenje: `Subvencioniranje naknada za dječji vrtić predstavlja izravnu novčanu potporu obiteljima i rasterećenje kućnih proračuna, što je tipična mjera socijalne politike.`
+      },
+      {
+        id: 10,
+        tema: `pravna`,
+        pitanje: `Nakon županova proglašenja prirodne nepogode u jednoj općini posao obnove oštećenih objekata mimo natječaja dobiva tvrtka županova sina. Kako se naziva pojava u kojoj odluke odgovorne osobe proizlaze iz njezina osobnog koristoljublja?`,
+        opcije: [`mito`, `lobiranje`, `autoritarizam`, `sukob interesa`],
+        tocan: 3,
+        obrazlozenje: `Sukob interesa nastaje kada privatni ili obiteljski interes javnoga dužnosnika utječe, ili može utjecati, na nepristranost obavljanja njegove javne dužnosti.`
+      },
+      {
+        id: 11,
+        tema: `civilno`,
+        pitanje: `Koja prava zastupaju radnici svojim sindikalnim udruživanjem?`,
+        opcije: [`prava manjina`, `kulturna prava`, `socijalna prava`, `prava osobnih sloboda`],
+        tocan: 2,
+        obrazlozenje: `Pravo na rad, pravednu naknadu, sigurne radne uvjete i sindikalno organiziranje pripadaju korpusu gospodarskih i socijalnih prava.`
+      },
+      {
+        id: 12,
+        tema: `civilno`,
+        pitanje: `Koja od navedenih organizacija pripada sektoru civilnoga društva?`,
+        opcije: [`Hrvatska seljačka stranka`, `OPG Seosko blago`, `Udruga za razvoj seoskoga turizma`, `Uprava za potpore poljoprivredi i ruralnomu razvoju`],
+        tocan: 2,
+        obrazlozenje: `Civilno društvo čine dobrovoljne, neprofitne organizacije građana neovisne o državi i tržištu (udruge), dok su stranke dio političkoga sustava, OPG gospodarski subjekt, a uprava državno tijelo.`
+      },
+      {
+        id: 14,
+        tema: `politika`,
+        pitanje: `Koji se od navedenih stranih pojmova odnosi na sadržaje političkoga odlučivanja, tj. javne politike vezane za posebna područja kao što su obrazovanje, obrana, turizam i slično?`,
+        opcije: [`polity`, `policy`, `politics`, `politeia`],
+        tocan: 1,
+        obrazlozenje: `U politologiji pojam „policy” označava sadržajnu dimenziju politike (javne politike), „polity” institucionalni okvir, a „politics” proces političke utakmice i odlučivanja.`
+      },
+      {
+        id: 15,
+        tema: `kultura`,
+        pitanje: `Koji se od navedenih primjera političkoga djelovanja odnosi na politički spin?`,
+        opcije: [
+          `Saborski zastupnik objavio je svoju imovinsku karticu.`,
+          `Premijer sudjeluje na unaprijed dogovorenome summitu u Bruxellesu.`,
+          `Gradonačelnik je raspisao redovne natječaje za voditelje gradskih ureda.`,
+          `Političarka je prozvala birače da nisu dovoljno domoljubni ako ne glasaju za nju.`
+        ],
+        tocan: 3,
+        obrazlozenje: `Politički spin je proračunato manipuliranje javnom percepcijom i emocionalno uokvirivanje poruke radi pridobivanja podrške ili diskreditiranja kritičara.`
+      },
+      {
+        id: 16,
+        tema: `politika`,
+        pitanje: `Koje od navedenih obilježja podrazumijeva svaka tradicionalna vlast prema klasifikaciji Maxa Webera?`,
+        opcije: [
+          `pokoravanje temeljeno na osobnosti vladara`,
+          `prihvaćanje nepromjenjivosti društvenih običaja`,
+          `ograničavanje vlasti na temelju formalnih pravila`,
+          `društvena pravila ustanovljena djelovanjem birokracije`
+        ],
+        tocan: 1,
+        obrazlozenje: `Prema Maxu Weberu, tradicionalna vlast legitimnost crpi iz vjere u svetost davnih običaja i predaje, dok se karizmatska temelji na osobnosti vođe, a racionalno-legalna na pravilima i birokraciji.`
+      },
+      {
+        id: 17,
+        tema: `pravna`,
+        pitanje: `Učenik, rođak jednoga člana fakultetskoga vijeća, uhvaćen je u prepisivanju na prijamnome ispitu za upis na fakultet. Koja se od navedenih reakcija fakultetskih institucija na prepisivanje učenika temelji na načelu pravne i moralne odgovornosti?`,
+        opcije: [
+          `Fakultetsko vijeće i dekan poništavaju ispit učeniku te mu zbog iznimnoga interesa za studij omogućuju ponovno pisanje ispita prije drugoga upisnog roka.`,
+          `Fakultetsko vijeće solidarizira se sa svojim članom čiji je rođak prepisivao i odbija prijedlog dekana o poništenju ispita prepisivača.`,
+          `Dekan na prijedlog jednoga dužnosnika u vlasti odgađa donošenje odluke u roku jer mu je obećano opremanje fakulteta novim laboratorijem.`,
+          `Dekan i fakultetsko vijeće suglasni su te poništavaju ispit u zakonskome roku i upućuju učenika na sljedeći upisni rok.`
+        ],
+        tocan: 3,
+        obrazlozenje: `Načelo pravne i moralne odgovornosti zahtijeva jednaku primjenu pravila za sve bez pogodovanja obiteljskim vezama ili pritiscima.`
+      },
+      {
+        id: 20,
+        tema: `kultura`,
+        pitanje: `Koje od navedenih djelovanja može u određenim okolnostima postati političko djelovanje?`,
+        opcije: [`bojanje klupica u parku`, `sadnja novih sadnica cvijeća`, `dolazak djece iz vrtića u park`, `civilna inicijativa Čuvajmo naš park`],
+        tocan: 3,
+        obrazlozenje: `Civilna inicijativa organizira građane radi zaštite javnoga prostora i utjecaja na odluke lokalnih vlasti, čime izravno postaje političko djelovanje.`
+      },
+      {
+        id: 21,
+        tema: `civilno`,
+        pitanje: `Udruga poljoprivrednika pokrenula je niz inicijativa kako bi se donošenjem općega propisa zaštitila prava poljoprivrednika na financijske poticaje iz državnoga proračuna te je putem javnosti izvršen politički pritisak na vladu. Kako se naziva politički proces u opisanome primjeru?`,
+        opcije: [`lobiranje`, `referendum`, `zakonodavstvo`, `legitimiranje poretka`],
+        tocan: 0,
+        obrazlozenje: `Interesna udruga sustavno utječe na vladu i javnost kako bi izborila donošenje povoljnih propisa za svoje članove, što je primjer javnog lobiranja.`
+      },
+      {
+        id: 24,
+        tema: `politika`,
+        pitanje: `Kako se naziva politički proces na temelju kojega građani prihvaćaju društveni, pravni i politički poredak kao valjan te se njime ujedno stvara vrijednosni konsenzus u društvu?`,
+        opcije: [`lobiranje`, `referendum`, `zakonodavstvo`, `legitimiranje poretka`],
+        tocan: 3,
+        obrazlozenje: `Legitimiranje poretka jest proces u kojem građani prepoznaju i prihvaćaju politički i pravni sustav kao opravdan i vrijednosno utemeljen.`
+      },
+      {
+        id: 25,
+        tema: `kultura`,
+        pitanje: `U kojoj političkoj kulturi dominira politička neosviještenost građana i njihov osjećaj bespomoćnosti prema institucijama vlasti pa onda svoj politički život vežu za religiju jer politika ionako ne postoji kao zasebno područje?`,
+        opcije: [`u religijskoj`, `u podaničkoj`, `u parohijalnoj`, `u participacijskoj`],
+        tocan: 2,
+        obrazlozenje: `U parohijalnoj (župnoj) političkoj kulturi prema Almondu i Verbi politika nije izdvojena kao zasebno područje od religije i običaja, a svijest o središnjoj vlasti je niska.`
+      },
+      {
+        id: 26,
+        tema: `politika`,
+        pitanje: `Kako se u politologiji naziva mogućnost nametanja svoje volje unatoč otporu drugih?`,
+        opcije: [`moć`, `vlast`, `politika`, `autoritet`],
+        tocan: 0,
+        obrazlozenje: `Prema klasičnoj definiciji Maxa Webera, moć je mogućnost da se u društvenome odnosu provede vlastita volja i unatoč otporu drugih.`
+      },
+      {
+        id: 27,
+        tema: `kultura`,
+        pitanje: `Roditelji prvoškolaca organizirali su uređivanje nogostupa uz prometnicu do škole. Podržali su ih i ostali mještani te su zajedno kupili i dovezli materijal, a u subotu ujutro proveli su dobrovoljnu akciju i asfaltirali nogostup. Mjesni odbor osigurao je nadzor izvođenja građevinskih radova. Koji je dominirajući instrument djelovanja građana opisan u primjeru?`,
+        opcije: [`moć`, `utjecaj`, `bogatstvo`, `solidarnost`],
+        tocan: 3,
+        obrazlozenje: `Dobrovoljno zajedničko zalaganje mještana za opće dobro i sigurnost djece bez prisile ili financijske koristi temelji se na građanskoj solidarnosti.`
+      },
+      {
+        id: 30,
+        tema: `kultura`,
+        pitanje: `Koje je političko sredstvo legalno u ostvarivanju političkih ciljeva?`,
+        opcije: [
+          `zapošljavanje rodbine u javnome gradskom poduzeću`,
+          `favoriziranje stričeve tvrtke za izgradnju lokalne ceste`,
+          `lobiranje u mjestu stanovanja za podršku na referendumu`,
+          `pogodovanje privatnoj agenciji za organizaciju gradske manifestacije`
+        ],
+        tocan: 2,
+        obrazlozenje: `Lobiranje i zagovaranje podrške građana za referendum zakonit su oblik političke komunikacije, dok su nepotizam i pogodovanje oblici korupcije.`
+      },
+      {
+        id: 31,
+        tema: `politika`,
+        pitanje: `Koje je od navedenih političkih djelovanja primjer javne politike?`,
+        opcije: [
+          `imenovanje ministra obrazovanja`,
+          `prosvjedni skup za reformu obrazovanja`,
+          `e-savjetovanje o novome zakonu o obrazovanju`,
+          `odluka ministarstva o provođenju nastave na daljinu`
+        ],
+        tocan: 3,
+        obrazlozenje: `Javna politika (policy) jest konkretan sadržaj odluke ili programa tijela vlasti usmjeren na rješavanje društvenog problema, poput odluke o nastavi na daljinu.`
+      },
+      {
+        id: 32,
+        tema: `pravna`,
+        pitanje: `Lokalna vlast započela je izgradnju škole. Koja je od navedenih radnja primjer koruptivnoga djelovanja tijekom izgradnje škole?`,
+        opcije: [
+          `Prijavljuju se za dobivanje nepovratnih sredstava iz europskih fondova.`,
+          `Organiziraju javnu tribinu na kojoj će se raspravljati o lokaciji škole.`,
+          `Biraju lokalnu tvrtku za izvođača radova mimo javnoga natječaja.`,
+          `Sklapaju partnerstva samo s kvalificiranim tvrtkama.`
+        ],
+        tocan: 2,
+        obrazlozenje: `Zaobilaženje propisanoga postupka javne nabave pogodovanjem odabranoj tvrtki izravan je primjer koruptivnoga postupanja.`
+      },
+      {
+        id: 33,
+        tema: `pravna`,
+        pitanje: `Kako se naziva oblik korupcije koji podrazumijeva zapošljavanje članova obitelji na temelju zlouporabe položaja ne uzimajući u obzir zahtjeve radnoga mjesta?`,
+        opcije: [`prijevara`, `nepotizam`, `pronevjera`, `klijentelizam`],
+        tocan: 1,
+        obrazlozenje: `Nepotizam je zlouporaba položaja radi zapošljavanja ili promicanja rođaka i članova obitelji mimo stručnih kriterija.`
+      },
+      {
+        id: 34,
+        tema: `civilno`,
+        pitanje: `Građani su nizom akcija uspjeli zaustaviti dodjeljivanje koncesije nad polovinom plaže u mjestu pa ona ostaje dostupna svim građanima bez plaćanja. Koje od navedenih djelovanja određuje prednosti građanske inicijative opisane u primjeru?`,
+        opcije: [
+          `Vlast se suprotstavlja građanima.`,
+          `Građani nadziru postupke političara.`,
+          `Političari definiraju prioritete u zajednici.`,
+          `Građani slijepo slijede lokalne dužnosnike.`
+        ],
+        tocan: 1,
+        obrazlozenje: `Građanske inicijative omogućuju aktivnim građanima da kontroliraju i nadziru odluke izabranih predstavnika te štite javno dobro.`
+      },
+      {
+        id: 37,
+        tema: `kultura`,
+        pitanje: `Civilna inicijativa Stop nasilju nad ženama organizirala je malonogometni turnir radi pridobivanja podrške javnosti i prikupljanja donacija za žrtve nasilja ponudom majica s porukama nenasilja. Kako se naziva djelovanje civilne inicijative opisano u primjeru?`,
+        opcije: [`političko`, `sportsko`, `trgovinsko`, `umjetničko`],
+        tocan: 0,
+        obrazlozenje: `Premda koristi sportski događaj, cilj akcije je osvješćivanje javnosti i zagovaranje društvene promjene u javnome prostoru, što je čini političkim djelovanjem.`
+      },
+      {
+        id: 38,
+        tema: `kultura`,
+        pitanje: `Nezadovoljni djelovanjem mjesnoga odbora oko organizacije uređenja javnih površina građani su na zboru građana odlučili prikupiti potpise podrške za daljnje akcije u njihovoj gradskoj četvrti jer ne mogu odmah smijeniti mjesnu vlast. Kako se naziva politički proces opisan u primjeru?`,
+        opcije: [`izbori`, `peticija`, `plebiscit`, `prosvjed`],
+        tocan: 1,
+        obrazlozenje: `Peticija je pisani zahtjev ili prijedlog upućen tijelima vlasti uz prikupljene potpise podrške građana.`
+      },
+      {
+        id: 39,
+        tema: `kultura`,
+        pitanje: `Koje je od navedenih političkih djelovanja građana oblik izravne demokracije?`,
+        opcije: [`referendum`, `etička kupnja`, `podizanje tužbe`, `politička socijalizacija`],
+        tocan: 0,
+        obrazlozenje: `Referendum je najpoznatiji oblik izravne (neposredne) demokracije kojim građani izravno odlučuju o zakonu, ustavnoj promjeni ili lokalnome pitanju.`
+      },
+      {
+        id: 40,
+        tema: `pravna`,
+        pitanje: `Kako se naziva osnovno načelo funkcioniranja pravne države prema kojemu se zakoni moraju jednako primjenjivati na sve građane?`,
+        opcije: [`načelo legalnosti`, `načelo suverenosti`, `načelo jedinstva vlasti`, `načelo transparentnosti`],
+        tocan: 0,
+        obrazlozenje: `Načelo legalnosti (zakonitosti) znači da su svi građani i tijela javne vlasti podvrgnuti zakonu te da se zakoni primjenjuju jednako na sve.`
+      },
+      {
+        id: 41,
+        tema: `pravna`,
+        pitanje: `Župan je u alkoholiziranome stanju skrivio prometnu nesreću s velikom materijalnom štetom. Istragom je utvrđena županova krivica te mu je sudskom presudom izrečena kazna. Na koju se vrstu odgovornosti odnosi obveza izvršenja kazne iz opisanoga primjera?`,
+        opcije: [`na pravnu`, `na sudsku`, `na političku`, `na moralnu`],
+        tocan: 0,
+        obrazlozenje: `Obveza izvršenja sankcije izrečene pravomoćnom sudskom presudom zbog kršenja zakona predstavlja pravnu odgovornost.`
+      },
+      {
+        id: 42,
+        tema: `civilno`,
+        pitanje: `Koje od navedenih učeničkih djelovanja predstavlja aktivno djelovanje civilnoga društva u životu političke zajednice?`,
+        opcije: [
+          `sastanak vijeća učenika`,
+          `državno sportsko natjecanje škola`,
+          `volontiranje učenika u domu za djecu`,
+          `obrana školskoga projekta na državnoj smotri`
+        ],
+        tocan: 2,
+        obrazlozenje: `Volontiranje u zajednici dobrovoljan je i solidaran angažman izvan formalnih školskih i državnih obveza, tipičan za civilno društvo.`
+      },
+      {
+        id: 44,
+        tema: `politika`,
+        pitanje: `Proračunom lokalne zajednice osigurana su sredstva za provedbu odluke županijske skupštine o izgradnji doma umirovljenika te je građevinsko poduzeće započelo radove, dok su mediji izloženi pritisku vlasti i ne iznose sve podatke o projektu u javnost. Koji instrument javne politike u opisanome primjeru vlast ne koristi za ostvarivanje javnoga političkog cilja?`,
+        opcije: [`informiranje`, `organizacije`, `pravne ovlasti`, `javne financije`],
+        tocan: 0,
+        obrazlozenje: `Vlast je upotrijebila proračun (javne financije), odluku skupštine (pravne ovlasti) i poduzeće (organizacije), ali je uskratila otvoreno informiranje javnosti.`
+      },
+      {
+        id: 45,
+        tema: `kultura`,
+        pitanje: `U državi se održavaju javne tribine i prosvjedi građana, a putem medija poziva se građane da potpišu peticiju protiv prijedloga Zakona o pomorskom dobru smatrajući ga štetnim. Kojim se pojmom označavaju aktivnosti opisane u primjeru?`,
+        opcije: [`lobiranje`, `zakonodavstvo`, `političko djelovanje`, `legitimiranje poretka`],
+        tocan: 2,
+        obrazlozenje: `Tribine, prosvjedi i peticije kojima građani utječu na donošenje propisa skupno su oblici političkoga djelovanja građana.`
+      },
+      {
+        id: 46,
+        tema: `pravna`,
+        pitanje: `Koja od navedenih tvrdnja opisuje narušavanje temelja vladavine prava?`,
+        opcije: [
+          `Vlast je podijeljena na tri dijela.`,
+          `Izabrani je predsjednik iznad zakona.`,
+          `Zakoni su svim građanima javno dostupni.`,
+          `Pravosudni se aparat prema svima ravnopravno odnosi.`
+        ],
+        tocan: 1,
+        obrazlozenje: `Temelj vladavine prava jest da nitko nije iznad zakona, uključujući najviše nositelje izvršne i zakonodavne vlasti.`
+      },
+      {
+        id: 47,
+        tema: `pravna`,
+        pitanje: `Inspekcijskim nadzorom otkriveno je kako su u državnoj tvrtki zaposlenje dobili nećak i kći rukovoditelja odjela. Kako se naziva koruptivno ponašanje opisano u primjeru?`,
+        opcije: [`nepotizam`, `pronevjera`, `podmićivanje`, `sukob interesa`],
+        tocan: 0,
+        obrazlozenje: `Zapošljavanje bliže i daljnje rodbine (kćeri i nećaka) iskorištavanjem rukovodeće funkcije naziva se nepotizam.`
+      },
+      {
+        id: 48,
+        tema: `politika`,
+        pitanje: `Vlada je usvojila politiku kojom postavlja ograničenja emisije stakleničkih plinova za industrijske sektore, promet i energetiku. Kako se naziva javna politika opisana u primjeru koju je primijenila vlada?`,
+        opcije: [`socijalna politika`, `potrošačka politika`, `politika zaštite okoliša`, `politika tržišnoga natjecanja`],
+        tocan: 2,
+        obrazlozenje: `Mjere za smanjenje emisija stakleničkih plinova i ublažavanje klimatskih promjena spadaju u politiku zaštite okoliša (ekološku javnu politiku).`
+      },
+      {
+        id: 49,
+        tema: `kultura`,
+        pitanje: `Koji od navedenih procesa predstavlja osnovu za aktivno sudjelovanje građana u životu političke zajednice?`,
+        opcije: [`izborna pobjeda`, `potpisivanje peticije`, `učlanjenje u stranku`, `informiranost građana`],
+        tocan: 3,
+        obrazlozenje: `Bez pravodobne i točne informiranosti o javnim pitanjima i pravima građani ne mogu odgovorno ni aktivno sudjelovati u političkoj zajednici.`
+      },
+      {
+        id: 52,
+        tema: `kultura`,
+        pitanje: `Koji od navedenih napisa predstavlja sredstvo političkoga djelovanja u lokalnoj samoupravi?`,
+        opcije: [`uputa o korištenju lijeka`, `recept za lokalni specijalitet`, `ispričnica za izostanak s nastave`, `program obilježavanja dana grada`],
+        tocan: 3,
+        obrazlozenje: `Program obilježavanja dana grada dokument je lokalne zajednice i tijela samouprave kojim se komuniciraju javni prioriteti i identitet lokalne politike.`
+      },
+      {
+        id: 53,
+        tema: `kultura`,
+        pitanje: `Koje od navedenih prava i ponašanja građana u političkoj zajednici opisuje parohijalnu političku kulturu?`,
+        opcije: [
+          `Građani nemaju opće biračko pravo.`,
+          `Građani potpisuju peticiju jer žele referendum.`,
+          `Građani pokorno i poslušno sudjeluju u izbornome procesu.`,
+          `Građani osnivaju političke stranke i pokreću građanske inicijative.`
+        ],
+        tocan: 0,
+        obrazlozenje: `Parohijalna kultura obilježena je odsutnošću političkih prava i sudjelovanja u središnjoj vlasti, dok pokorno sudjelovanje pripada podaničkoj, a peticije i inicijative participativnoj kulturi.`
+      },
+      {
+        id: 54,
+        tema: `pravna`,
+        pitanje: `Koja od navedenih tvrdnja nije u skladu s konceptom vladavine prava?`,
+        opcije: [
+          `Zakonima se štiti interes cjeline društva i opće dobro države.`,
+          `Zakonima su regulirana postupanja državnih tijela i institucija.`,
+          `Djelovanje građana je u skladu sa zakonskim odredbama države.`,
+          `Sud tumači opće odredbe zakona tako da pogoduje optuženim političarima.`
+        ],
+        tocan: 3,
+        obrazlozenje: `Neovisno i nepristrano pravosuđe ključno je za vladavinu prava; pogodovanje političarima narušava jednakost pred zakonom.`
+      },
+      {
+        id: 55,
+        tema: `pravna`,
+        pitanje: `Koje od opisanih ponašanja ministra u vladi predstavlja poštivanje pravne države?`,
+        opcije: [
+          `Ministar je u imovinskoj kartici prijavio svu imovinu koju posjeduje.`,
+          `Ministar je odbio odgovoriti na upit građana koji traže zaštitu svojih prava.`,
+          `Ministar je proslijedio povjerljive informacije sa sastanka vlade prijatelju novinaru.`,
+          `Ministar je uvjetovao izmjenu urbanističkoga plana općine radi svoje zemljišne čestice.`
+        ],
+        tocan: 0,
+        obrazlozenje: `Podnošenje točne imovinske kartice zakonska je obveza dužnosnika radi transparentnosti i sprječavanja sukoba interesa.`
+      },
+      {
+        id: 56,
+        tema: `pravna`,
+        pitanje: `Javni dužnosnik iskoristio je svoj politički položaj kako bi izvukao korist za sebe prilikom dodjele javnih sredstava za sadnju maslina. Kako se naziva oblik korupcije opisan u primjeru?`,
+        opcije: [`iznuda`, `nepotizam`, `podmićivanje`, `sukob interesa`],
+        tocan: 3,
+        obrazlozenje: `Korištenje javne ovlasti pri dodjeli javnih sredstava radi stjecanja osobne imovinske koristi klasičan je primjer sukoba interesa.`
+      }
+    ];
+
+    const SHORT_QUESTIONS = [
+      {
+        id: 5,
+        tema: `civilno`,
+        pitanje: `Kako se nazivaju organizacije poput GONG-a i Zelene akcije koje svoj rad temelje na dobrovoljnome udruživanju građana, a neovisne su o državnim institucijama?`,
+        odgovor: `nevladine organizacije`,
+        prihvaceno: [`nevladine organizacije`, `nevladina organizacija`, `udruge`, `udruge civilnog drustva`, `udruge civilnoga drustva`, `nvo`],
+        obrazlozenje: `Nevladine organizacije (NVO) dobrovoljna su, neprofitna udruženja građana neovisna o državnoj vlasti.`
+      },
+      {
+        id: 6,
+        tema: `kultura`,
+        pitanje: `U lokalnoj samoupravi građani učestalo donose odluke neposredno te su se u velikome broju odazvali referendumu za promjenu urbanističkoga plana općine. Kako se naziva politička kultura kojoj je svojstveno opisano ponašanje građana?`,
+        odgovor: `participativna politička kultura`,
+        prihvaceno: [`participativna politicka kultura`, `participativna`, `participacijska politicka kultura`, `participacijska`],
+        obrazlozenje: `Participativna (sudionička) politička kultura podrazumijeva aktivne i informirane građane koji sudjeluju u oblikovanju političkih odluka.`
+      },
+      {
+        id: 7,
+        tema: `kultura`,
+        pitanje: `Kako se naziva nespremnost birača da iziđu na političke izbore zbog nezainteresiranosti ili nedostatka političkih opcija kojima bi povjerili političku reprezentaciju?`,
+        odgovor: `apstinencija birača`,
+        prihvaceno: [`apstinencija biraca`, `apstinencija`, `izborna apstinencija`, `biracka apstinencija`],
+        obrazlozenje: `Apstinencija birača znači svjesno ili pasivno suzdržavanje građana s pravom glasa od izlaska na izbore.`
+      },
+      {
+        id: 13,
+        tema: `pravna`,
+        pitanje: `Bivši vladin dužnosnik sagradio je novu kuću na svojemu imanju u jednoj morskoj uvali. Nema koncesiju na pomorsko dobro, a ni zemljište nije u građevinskoj zoni. Koji je temeljni pravni i politički koncept uređenja društva povrijedio bivši vladin dužnosnik u opisanome primjeru?`,
+        odgovor: `vladavinu prava / pravnu državu`,
+        prihvaceno: [`vladavina prava`, `vladavinu prava`, `pravna drzava`, `pravnu drzavu`],
+        obrazlozenje: `Bespravna gradnja i uzurpacija pomorskoga dobra narušavaju vladavinu prava i pravnu državu prema kojima zakoni vrijede jednako za sve.`
+      },
+      {
+        id: 18,
+        tema: `kultura`,
+        pitanje: `Kako se naziva tip političke kulture prisutan kod nomadskih plemena Bušmana koja prebivaju na teritorijima nekoliko afričkih država i čiji članovi nemaju osjećaj nacionalne pripadnosti niti su svjesni središnjih uprava država na čijim teritorijima prebivaju?`,
+        odgovor: `parohijalna politička kultura`,
+        prihvaceno: [`parohijalna politicka kultura`, `parohijalna`, `zupna politicka kultura`, `zupna`],
+        obrazlozenje: `Parohijalna politička kultura javlja se u zajednicama čiji članovi nemaju razvijenu svijest o središnjemu političkom sustavu države.`
+      },
+      {
+        id: 19,
+        tema: `civilno`,
+        pitanje: `Biotehnološka korporacija uspjela se kod političkih zastupnika izboriti za izglasavanje zakona kojim se toj korporaciji dopušta monopol nad upotrebom genetički modificiranoga sjemena soje, zbog čega su jako pogođeni poljoprivrednici, ali i konkurentski proizvođači sjemena. Kako se naziva političko djelovanje korporacije iz opisanoga primjera koja svoju ekonomsku moć upotrebljava u svrhu utjecaja na političke odluke?`,
+        odgovor: `lobiranje`,
+        prihvaceno: [`lobiranje`],
+        obrazlozenje: `Lobiranje je proces utjecanja interesnih skupina ili korporacija na zakonodavce i donositelje odluka.`
+      },
+      {
+        id: 22,
+        tema: `politika`,
+        pitanje: `Kako se naziva područje političkoga odlučivanja obuhvaćeno sadržajnom dimenzijom politike (policy)?`,
+        odgovor: `javna politika`,
+        prihvaceno: [`javna politika`, `javne politike`],
+        obrazlozenje: `Sadržajna dimenzija politike (policy) odnosi se na pojedina područja javnih politika (obrazovna, zdravstvena, socijalna, ekološka itd.).`
+      },
+      {
+        id: 23,
+        tema: `politika`,
+        pitanje: `Kako se naziva politički suživot predsjednika republike i vlade uspostavljen u polupredsjedničkome sustavu kada ta dva tijela dolaze iz suprotstavljenih političkih stranaka?`,
+        odgovor: `kohabitacija`,
+        prihvaceno: [`kohabitacija`],
+        obrazlozenje: `Kohabitacija nastaje kada predsjednik države i parlamentarna većina odnosno vlada pripadaju različitim političkim opcijama.`
+      },
+      {
+        id: 28,
+        tema: `politika`,
+        pitanje: `Kako se naziva djelatnost upravljanja političkom zajednicom usmjerena ostvarivanju općega dobra?`,
+        odgovor: `politika`,
+        prihvaceno: [`politika`],
+        obrazlozenje: `U klasičnome i građanskom smislu, politika je djelatnost usmjerena na uređivanje zajedničkoga života i ostvarivanje općega dobra.`
+      },
+      {
+        id: 29,
+        tema: `politika`,
+        pitanje: `Na parlamentarnim izborima imenovana je jednostranačka vlada koja je osvojila najviše glasova birača. Godinu dana kasnije na predsjedničkim izborima pobijedio je kandidat opozicijske stranke. Kako se u polupredsjeničkome sustavu naziva suživot političkih subjekata opisan u primjeru?`,
+        odgovor: `kohabitacija`,
+        prihvaceno: [`kohabitacija`],
+        obrazlozenje: `Suživot vlade jedne stranke i predsjednika iz suprotstavljene opcije u polupredsjedničkome ili parlamentarnome sustavu s izabranim predsjednikom naziva se kohabitacija.`
+      },
+      {
+        id: 35,
+        tema: `civilno`,
+        pitanje: `Nevladina organizacija za zaštitu prava vjerske manjine zagovara izgradnju nove crkve u gradu priklanjajući se programu jedne političke stranke. Kojim se pojmom označavaju akteri političke utakmice opisani u primjeru?`,
+        odgovor: `politički subjekti`,
+        prihvaceno: [`politicki subjekti`, `politicki akteri`],
+        obrazlozenje: `Politički subjekti (akteri) svi su pojedinci, stranke, udruge i organizacije koje aktivno sudjeluju u političkoj utakmici.`
+      },
+      {
+        id: 36,
+        tema: `civilno`,
+        pitanje: `Nezadovoljni materijalnim i radnim uvjetima zaposlenici u hotelsko-turističkome naselju prijete prosvjedom usred turističke sezone. Angažirali su medije i obratili su se jedinici lokalne samouprave i pučkomu pravobranitelju. Kako se naziva interesna organizacija koja zastupa zaposlenike u pregovorima s poslodavcem radi poboljšanja njihovih radnih uvjeta?`,
+        odgovor: `sindikat`,
+        prihvaceno: [`sindikat`, `sindikati`],
+        obrazlozenje: `Sindikat je dobrovoljna interesna organizacija radnika osnovana radi zaštite i promicanja njihovih radnih, ekonomskih i socijalnih prava.`
+      },
+      {
+        id: 43,
+        tema: `politika`,
+        pitanje: `Kako se naziva vrsta moći koja vlasti osigurava provođenje svake zakonodavne odluke?`,
+        odgovor: `politička moć`,
+        prihvaceno: [`politicka moc`],
+        obrazlozenje: `Politička moć omogućuje nositeljima javne vlasti donošenje i obvezujuće provođenje zakona i odluka na cijelome državnom teritoriju.`
+      },
+      {
+        id: 50,
+        tema: `kultura`,
+        pitanje: `Kako se naziva vrsta političkoga govora, usmjerenoga prema svim segmentima društvenoga i privatnoga života, kojim govornik iskazuje moć i netrpeljivost prema onima koji su drugačiji?`,
+        odgovor: `totalitarni politički govor`,
+        prihvaceno: [`totalitarni politicki govor`, `totalitarni govor`],
+        obrazlozenje: `Totalitarni politički govor teži potpunome nadzoru nad mišljenjem i privatnim životom te potiče isključivost prema neistomišljenicima.`
+      },
+      {
+        id: 51,
+        tema: `kultura`,
+        pitanje: `Udruge pacijenata traže od HZZO-a uvrštavanje skupih lijekova za rijetke bolesti na listu lijekova obvezatnoga zdravstvenog osiguranja. Uz svoj su prijedlog priložile potpise svojih članova, ali i šire javnosti koja ih podupire. Kako se naziva pisani zahtjev kao oblik političkoga djelovanja opisan u primjeru?`,
+        odgovor: `peticija`,
+        prihvaceno: [`peticija`],
+        obrazlozenje: `Peticija je pisani zahtjev građana ili udruga upućen nadležnim institucijama uz potporu prikupljenih potpisa.`
+      },
+      {
+        id: 57,
+        tema: `kultura`,
+        pitanje: `Novinarsko društvo pokrenulo je prikupljanje potpisa građana protiv vladinoga prijedloga za uvođenjem novoga kaznenog djela za neovlašteno objavljivanje informacija. Njihov je argument da će se narušiti sloboda novinarskoga istraživanja i pravo građana na informaciju. Kako se naziva prikupljanje potpisa građana opisano u primjeru?`,
+        odgovor: `peticija`,
+        prihvaceno: [`peticija`],
+        obrazlozenje: `Prikupljanje potpisa građana radi pritiska na vladu i zaštite javnoga interesa predstavlja peticiju.`
+      },
+      {
+        id: 58,
+        tema: `politika`,
+        pitanje: `Kako se prema Maxu Weberu naziva tip vlasti kojoj se izvor legitimnosti temelji na nasljednome pravu vladara te nepovredivome i trajnome poštivanju ustaljenih običaja?`,
+        odgovor: `tradicionalna vlast`,
+        prihvaceno: [`tradicionalna vlast`, `tradicionalna`],
+        obrazlozenje: `Tradicionalna vlast temelji se na uvjerenju u svetost naslijeđenih običaja i dinastijskoga prava.`
+      },
+      {
+        id: 59,
+        tema: `pravna`,
+        pitanje: `Koje se temeljno načelo pravne države poštuje kada se svi građani pridržavaju zakonskih odredbi države?`,
+        odgovor: `načelo legalnosti / načelo zakonitosti`,
+        prihvaceno: [`nacelo legalnosti`, `nacelo zakonitosti`, `legalnost`, `zakonitost`],
+        obrazlozenje: `Načelo legalnosti (zakonitosti) traži da postupanje građana i državnih tijela bude u skladu s važećim zakonima.`
+      }
+    ];
+
+    const LETTERS = [`A`, `B`, `C`, `D`];
+
+    const appState = {
+      format: `mcq`,
+      topic: `sve`,
+      count: `all`,
+      evalMode: `instant`,
+      shuffled: false,
+      activeIds: MCQ_QUESTIONS.map(function (q) { return q.id; }),
+      currentIndex: 0,
+      mcqAnswers: {},
+      mcqChecked: {},
+      shortEntries: {},
+      shortResults: {},
+      showingResults: false,
+      bestStreak: 0
+    };
+
+    function getActivePool() {
+      return appState.format === `mcq` ? MCQ_QUESTIONS : SHORT_QUESTIONS;
+    }
+
+    function getQuestionById(id) {
+      const pool = getActivePool();
+      for (let i = 0; i < pool.length; i += 1) {
+        if (pool[i].id === id) return pool[i];
+      }
+      return null;
+    }
+
+    function getActiveQuestions() {
+      const list = [];
+      for (let i = 0; i < appState.activeIds.length; i += 1) {
+        const q = getQuestionById(appState.activeIds[i]);
+        if (q) list.push(q);
+      }
+      return list;
+    }
+
+    function normalizeCroatian(str) {
+      return String(str || ``)
+        .toLowerCase()
+        .trim()
+        .replace(/č/g, `c`)
+        .replace(/ć/g, `c`)
+        .replace(/š/g, `s`)
+        .replace(/ž/g, `z`)
+        .replace(/đ/g, `d`)
+        .replace(/[.,;:!?„”"']/g, ``)
+        .replace(/\s+/g, ` `);
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildActiveIds(customIds) {
+      if (Array.isArray(customIds) && customIds.length > 0) {
+        appState.activeIds = customIds.slice();
+        appState.currentIndex = 0;
+        return;
+      }
+      const pool = getActivePool();
+      let filtered = pool.filter(function (q) {
+        return appState.topic === `sve` || q.tema === appState.topic;
+      });
+      if (appState.shuffled) {
+        filtered = shuffleArray(filtered);
+      }
+      if (appState.count !== `all`) {
+        const limit = parseInt(appState.count, 10);
+        if (!isNaN(limit) && limit > 0) {
+          filtered = filtered.slice(0, limit);
+        }
+      }
+      appState.activeIds = filtered.map(function (q) { return q.id; });
+      if (appState.currentIndex >= appState.activeIds.length) {
+        appState.currentIndex = 0;
+      }
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) {
+        return;
+      }
+      try {
+        await window.notebookAppApi.setAppState({
+          format: appState.format,
+          topic: appState.topic,
+          count: appState.count,
+          evalMode: appState.evalMode,
+          shuffled: appState.shuffled,
+          activeIds: appState.activeIds,
+          currentIndex: appState.currentIndex,
+          mcqAnswers: appState.mcqAnswers,
+          mcqChecked: appState.mcqChecked,
+          shortEntries: appState.shortEntries,
+          shortResults: appState.shortResults,
+          showingResults: appState.showingResults,
+          bestStreak: appState.bestStreak
+        });
+      } catch (err) {
+        /* Ignore storage errors gracefully in offline mode */
+      }
+    }
+
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.format === `mcq` || saved.format === `short`) appState.format = saved.format;
+      if (typeof saved.topic === `string`) appState.topic = saved.topic;
+      if (typeof saved.count === `string`) appState.count = saved.count;
+      if (saved.evalMode === `instant` || saved.evalMode === `exam`) appState.evalMode = saved.evalMode;
+      if (typeof saved.shuffled === `boolean`) appState.shuffled = saved.shuffled;
+      if (saved.mcqAnswers && typeof saved.mcqAnswers === `object`) appState.mcqAnswers = saved.mcqAnswers;
+      if (saved.mcqChecked && typeof saved.mcqChecked === `object`) appState.mcqChecked = saved.mcqChecked;
+      if (saved.shortEntries && typeof saved.shortEntries === `object`) appState.shortEntries = saved.shortEntries;
+      if (saved.shortResults && typeof saved.shortResults === `object`) appState.shortResults = saved.shortResults;
+      if (typeof saved.showingResults === `boolean`) appState.showingResults = saved.showingResults;
+      if (typeof saved.bestStreak === `number`) appState.bestStreak = saved.bestStreak;
+
+      if (Array.isArray(saved.activeIds) && saved.activeIds.length > 0) {
+        const validIds = saved.activeIds.filter(function (id) { return getQuestionById(id) !== null; });
+        if (validIds.length > 0) {
+          appState.activeIds = validIds;
+        } else {
+          buildActiveIds();
+        }
+      } else {
+        buildActiveIds();
+      }
+
+      if (typeof saved.currentIndex === `number` && saved.currentIndex >= 0 && saved.currentIndex < appState.activeIds.length) {
+        appState.currentIndex = saved.currentIndex;
+      } else {
+        appState.currentIndex = 0;
+      }
+    }
+
+    function syncControlElements() {
+      const selFormat = document.getElementById(`select-format`);
+      const selTopic = document.getElementById(`select-topic`);
+      const selCount = document.getElementById(`select-count`);
+      const selEval = document.getElementById(`select-eval`);
+      const btnShuffle = document.getElementById(`btn-shuffle`);
+      const groupEval = document.getElementById(`group-eval-mode`);
+      const modeBadge = document.getElementById(`mode-indicator-badge`);
+
+      if (selFormat) selFormat.value = appState.format;
+      if (selTopic) selTopic.value = appState.topic;
+      if (selCount) selCount.value = appState.count;
+      if (selEval) selEval.value = appState.evalMode;
+      if (btnShuffle) {
+        if (appState.shuffled) {
+          btnShuffle.classList.add(`btn-active-toggle`);
+          btnShuffle.textContent = `Redoslijed izmiješan`;
+        } else {
+          btnShuffle.classList.remove(`btn-active-toggle`);
+          btnShuffle.textContent = `Izmiješaj pitanja`;
+        }
+      }
+      if (groupEval) {
+        if (appState.format === `short`) {
+          groupEval.classList.add(`hidden`);
+        } else {
+          groupEval.classList.remove(`hidden`);
+        }
+      }
+      if (modeBadge) {
+        modeBadge.textContent = appState.format === `mcq` ? `Višestruki izbor` : `Kratki odgovori`;
+      }
+    }
+
+    function computeStats() {
+      const questions = getActiveQuestions();
+      const total = questions.length;
+      let answered = 0;
+      let evaluated = 0;
+      let correct = 0;
+      let currentStreak = 0;
+      let runningStreak = 0;
+
+      for (let i = 0; i < questions.length; i += 1) {
+        const q = questions[i];
+        if (appState.format === `mcq`) {
+          const ans = appState.mcqAnswers[q.id];
+          const isAnswered = typeof ans === `number`;
+          const isChecked = Boolean(appState.mcqChecked[q.id]);
+          if (isAnswered) answered += 1;
+          if (isAnswered && isChecked) {
+            evaluated += 1;
+            if (ans === q.tocan) {
+              correct += 1;
+              runningStreak += 1;
+              if (runningStreak > appState.bestStreak) {
+                appState.bestStreak = runningStreak;
+              }
+            } else {
+              runningStreak = 0;
+            }
+          }
+        } else {
+          const res = appState.shortResults[q.id];
+          if (typeof res === `boolean`) {
+            answered += 1;
+            evaluated += 1;
+            if (res) {
+              correct += 1;
+              runningStreak += 1;
+              if (runningStreak > appState.bestStreak) {
+                appState.bestStreak = runningStreak;
+              }
+            } else {
+              runningStreak = 0;
+            }
+          }
+        }
+      }
+      currentStreak = runningStreak;
+
+      return {
+        total: total,
+        answered: answered,
+        evaluated: evaluated,
+        correct: correct,
+        currentStreak: currentStreak
+      };
+    }
+
+    function renderMetrics() {
+      const stats = computeStats();
+      const elAnswered = document.getElementById(`metric-answered`);
+      const elProgressPct = document.getElementById(`metric-progress-pct`);
+      const elCorrect = document.getElementById(`metric-correct`);
+      const elAccuracy = document.getElementById(`metric-accuracy`);
+      const elStreak = document.getElementById(`metric-streak`);
+      const elBest = document.getElementById(`metric-best-streak`);
+      const elModeLabel = document.getElementById(`metric-mode-label`);
+      const elModeSub = document.getElementById(`metric-mode-sub`);
+      const navText = document.getElementById(`nav-progress-text`);
+      const navBar = document.getElementById(`nav-progress-bar`);
+
+      const pctDone = stats.total > 0 ? Math.round((stats.answered / stats.total) * 100) : 0;
+      const pctAcc = stats.evaluated > 0 ? Math.round((stats.correct / stats.evaluated) * 100) : null;
+
+      if (elAnswered) elAnswered.textContent = `${stats.answered} / ${stats.total}`;
+      if (elProgressPct) elProgressPct.textContent = `${pctDone}% dovršeno`;
+      if (elCorrect) elCorrect.textContent = appState.evalMode === `exam` && stats.evaluated === 0 && appState.format === `mcq` ? `—` : `${stats.correct}`;
+      if (elAccuracy) {
+        if (pctAcc === null) {
+          elAccuracy.textContent = appState.evalMode === `exam` && appState.format === `mcq` ? `Provjera na kraju` : `Točnost: —`;
+        } else {
+          elAccuracy.textContent = `Točnost: ${pctAcc}%`;
+        }
+      }
+      if (elStreak) elStreak.textContent = `${stats.currentStreak}`;
+      if (elBest) elBest.textContent = `Najbolji niz: ${appState.bestStreak}`;
+
+      if (elModeLabel && elModeSub) {
+        if (appState.format === `short`) {
+          elModeLabel.textContent = `Samoprovjera`;
+          elModeSub.textContent = `Upiši pojam i provjeri ključ`;
+        } else if (appState.evalMode === `instant`) {
+          elModeLabel.textContent = `Učenje`;
+          elModeSub.textContent = `Odmah prikazuje točnost`;
+        } else {
+          elModeLabel.textContent = `Ispit`;
+          elModeSub.textContent = `Provjera svih na kraju`;
+        }
+      }
+
+      if (navText) navText.textContent = `${stats.answered} / ${stats.total}`;
+      if (navBar) navBar.style.width = `${pctDone}%`;
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById(`question-nav-grid`);
+      if (!grid) return;
+      const questions = getActiveQuestions();
+      grid.innerHTML = ``;
+
+      for (let i = 0; i < questions.length; i += 1) {
+        const q = questions[i];
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `nav-tile`;
+        btn.textContent = i + 1 < 10 ? `0${i + 1}` : `${i + 1}`;
+        btn.setAttribute(`aria-label`, `Pitanje ${i + 1}`);
+
+        if (i === appState.currentIndex) {
+          btn.classList.add(`is-current`);
+          btn.setAttribute(`aria-current`, `true`);
+        }
+
+        if (appState.format === `mcq`) {
+          const ans = appState.mcqAnswers[q.id];
+          const isChecked = Boolean(appState.mcqChecked[q.id]);
+          if (typeof ans === `number`) {
+            if (isChecked) {
+              btn.classList.add(ans === q.tocan ? `is-correct` : `is-wrong`);
+            } else {
+              btn.classList.add(`is-selected`);
+            }
+          }
+        } else {
+          const res = appState.shortResults[q.id];
+          if (res === true) btn.classList.add(`is-correct`);
+          else if (res === false) btn.classList.add(`is-wrong`);
+        }
+
+        (function (targetIdx) {
+          btn.onclick = function () {
+            jumpToQuestion(targetIdx);
+          };
+        })(i);
+
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const questions = getActiveQuestions();
+      const qIndexBadge = document.getElementById(`q-index-badge`);
+      const qTopicTag = document.getElementById(`q-topic-tag`);
+      const qStatusChip = document.getElementById(`q-status-chip`);
+      const qText = document.getElementById(`q-text`);
+      const mcqContainer = document.getElementById(`mcq-options-container`);
+      const shortContainer = document.getElementById(`short-answer-container`);
+      const feedbackBox = document.getElementById(`feedback-box`);
+      const feedbackHeading = document.getElementById(`feedback-heading`);
+      const feedbackBody = document.getElementById(`feedback-body`);
+      const btnPrev = document.getElementById(`btn-prev`);
+      const btnNext = document.getElementById(`btn-next`);
+
+      if (questions.length === 0) {
+        if (qText) qText.textContent = `Nema pitanja za odabrani filtar.`;
+        if (mcqContainer) mcqContainer.innerHTML = ``;
+        if (feedbackBox) feedbackBox.classList.add(`hidden`);
+        return;
+      }
+
+      if (appState.currentIndex < 0) appState.currentIndex = 0;
+      if (appState.currentIndex >= questions.length) appState.currentIndex = questions.length - 1;
+
+      const q = questions[appState.currentIndex];
+      const numStr = appState.currentIndex + 1 < 10 ? `0${appState.currentIndex + 1}` : `${appState.currentIndex + 1}`;
+      const totStr = questions.length < 10 ? `0${questions.length}` : `${questions.length}`;
+
+      if (qIndexBadge) qIndexBadge.textContent = `${numStr} / ${totStr}`;
+      if (qTopicTag) qTopicTag.textContent = TOPIC_LABELS[q.tema] || `Politika i gospodarstvo`;
+      if (qText) qText.textContent = q.pitanje;
+
+      if (btnPrev) btnPrev.disabled = appState.currentIndex === 0;
+      if (btnNext) btnNext.disabled = appState.currentIndex === questions.length - 1;
+
+      if (appState.format === `mcq`) {
+        if (mcqContainer) mcqContainer.classList.remove(`hidden`);
+        if (shortContainer) shortContainer.classList.add(`hidden`);
+
+        const selected = appState.mcqAnswers[q.id];
+        const isChecked = Boolean(appState.mcqChecked[q.id]);
+
+        if (qStatusChip) {
+          qStatusChip.className = `status-chip`;
+          if (typeof selected !== `number`) {
+            qStatusChip.classList.add(`status-neutral`);
+            qStatusChip.textContent = `Nije odgovoreno`;
+          } else if (!isChecked) {
+            qStatusChip.classList.add(`status-selected`);
+            qStatusChip.textContent = `Odabrano: ${LETTERS[selected]}`;
+          } else if (selected === q.tocan) {
+            qStatusChip.classList.add(`status-correct`);
+            qStatusChip.textContent = `Točno`;
+          } else {
+            qStatusChip.classList.add(`status-wrong`);
+            qStatusChip.textContent = `Netočno`;
+          }
+        }
+
+        if (mcqContainer) {
+          mcqContainer.innerHTML = ``;
+          for (let i = 0; i < q.opcije.length; i += 1) {
+            const btn = document.createElement(`button`);
+            btn.type = `button`;
+            btn.className = `option-btn`;
+            btn.setAttribute(`role`, `radio`);
+            btn.setAttribute(`aria-checked`, selected === i ? `true` : `false`);
+
+            if (isChecked) {
+              btn.disabled = true;
+              if (i === q.tocan) {
+                btn.classList.add(`is-correct`);
+              } else if (i === selected) {
+                btn.classList.add(`is-wrong`);
+              }
+            } else if (selected === i) {
+              btn.classList.add(`is-selected`);
+            }
+
+            const letterSpan = document.createElement(`span`);
+            letterSpan.className = `option-letter`;
+            letterSpan.textContent = LETTERS[i];
+
+            const copySpan = document.createElement(`span`);
+            copySpan.className = `option-copy`;
+            copySpan.textContent = q.opcije[i];
+
+            const markerSpan = document.createElement(`span`);
+            markerSpan.className = `option-marker`;
+            if (isChecked && i === q.tocan) {
+              markerSpan.textContent = `✓ Točan odgovor`;
+            } else if (isChecked && i === selected && selected !== q.tocan) {
+              markerSpan.textContent = `✕ Vaš odabir`;
+            }
+
+            btn.appendChild(letterSpan);
+            btn.appendChild(copySpan);
+            btn.appendChild(markerSpan);
+
+            (function (optIndex) {
+              btn.onclick = function () {
+                selectMcqOption(optIndex);
+              };
+            })(i);
+
+            mcqContainer.appendChild(btn);
+          }
+        }
+
+        if (feedbackBox && feedbackHeading && feedbackBody) {
+          if (isChecked && typeof selected === `number`) {
+            feedbackBox.classList.remove(`hidden`, `is-correct`, `is-wrong`);
+            if (selected === q.tocan) {
+              feedbackBox.classList.add(`is-correct`);
+              feedbackHeading.textContent = `Točan odgovor (${LETTERS[q.tocan]})`;
+            } else {
+              feedbackBox.classList.add(`is-wrong`);
+              feedbackHeading.textContent = `Netočno · Točan odgovor je ${LETTERS[q.tocan]}: ${q.opcije[q.tocan]}`;
+            }
+            feedbackBody.textContent = q.obrazlozenje;
+          } else {
+            feedbackBox.classList.add(`hidden`);
+          }
+        }
+      } else {
+        if (mcqContainer) mcqContainer.classList.add(`hidden`);
+        if (shortContainer) shortContainer.classList.remove(`hidden`);
+        if (feedbackBox) feedbackBox.classList.add(`hidden`);
+
+        const inputEl = document.getElementById(`short-answer-input`);
+        const revealPanel = document.getElementById(`short-reveal-panel`);
+        const officialKeyEl = document.getElementById(`short-official-key`);
+        const shortExplEl = document.getElementById(`short-explanation`);
+        const btnMarkCorrect = document.getElementById(`btn-mark-correct`);
+        const btnMarkWrong = document.getElementById(`btn-mark-wrong`);
+
+        const savedText = appState.shortEntries[q.id] || ``;
+        const shortRes = appState.shortResults[q.id];
+
+        if (inputEl) inputEl.value = savedText;
+
+        if (qStatusChip) {
+          qStatusChip.className = `status-chip`;
+          if (shortRes === true) {
+            qStatusChip.classList.add(`status-correct`);
+            qStatusChip.textContent = `Točno`;
+          } else if (shortRes === false) {
+            qStatusChip.classList.add(`status-wrong`);
+            qStatusChip.textContent = `Netočno`;
+          } else {
+            qStatusChip.classList.add(`status-neutral`);
+            qStatusChip.textContent = `Nije provjereno`;
+          }
+        }
+
+        if (revealPanel && officialKeyEl && shortExplEl) {
+          if (typeof shortRes === `boolean` || (savedText && appState.shortResults.hasOwnProperty(q.id))) {
+            revealPanel.classList.remove(`hidden`);
+            officialKeyEl.textContent = q.odgovor;
+            shortExplEl.textContent = q.obrazlozenje;
+          } else {
+            revealPanel.classList.add(`hidden`);
+          }
+        }
+
+        if (btnMarkCorrect && btnMarkWrong) {
+          btnMarkCorrect.className = `btn btn-secondary`;
+          btnMarkWrong.className = `btn btn-secondary`;
+          if (shortRes === true) btnMarkCorrect.classList.add(`btn-active-toggle`);
+          if (shortRes === false) btnMarkWrong.classList.add(`btn-active-toggle`);
+        }
+      }
+    }
+
+    function renderWorkspaceVisibility() {
+      const workspace = document.getElementById(`quiz-workspace`);
+      const resultsView = document.getElementById(`results-view`);
+      const btnViewResults = document.getElementById(`btn-view-results`);
+
+      if (appState.showingResults) {
+        if (workspace) workspace.classList.add(`hidden`);
+        if (resultsView) resultsView.classList.remove(`hidden`);
+        if (btnViewResults) btnViewResults.textContent = `Natrag na pitanja`;
+        renderResults();
+      } else {
+        if (workspace) workspace.classList.remove(`hidden`);
+        if (resultsView) resultsView.classList.add(`hidden`);
+        if (btnViewResults) btnViewResults.textContent = `Prikaži rezultat`;
+      }
+    }
+
+    function renderAll() {
+      syncControlElements();
+      renderMetrics();
+      renderNavigator();
+      renderCurrentQuestion();
+      renderWorkspaceVisibility();
+    }
+
+    function selectMcqOption(optIndex) {
+      const questions = getActiveQuestions();
+      const q = questions[appState.currentIndex];
+      if (!q) return;
+      if (appState.mcqChecked[q.id]) return;
+
+      appState.mcqAnswers[q.id] = optIndex;
+      if (appState.evalMode === `instant`) {
+        appState.mcqChecked[q.id] = true;
+      }
+      renderMetrics();
+      renderNavigator();
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function checkShortAnswer() {
+      const questions = getActiveQuestions();
+      const q = questions[appState.currentIndex];
+      if (!q) return;
+      const inputEl = document.getElementById(`short-answer-input`);
+      const userText = inputEl ? inputEl.value : ``;
+      appState.shortEntries[q.id] = userText;
+
+      const norm = normalizeCroatian(userText);
+      let matched = false;
+      if (norm.length > 0) {
+        for (let i = 0; i < q.prihvaceno.length; i += 1) {
+          if (norm === q.prihvaceno[i]) {
+            matched = true;
+            break;
+          }
+        }
+      }
+      appState.shortResults[q.id] = matched;
+      renderMetrics();
+      renderNavigator();
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function selfMarkShort(isCorrect) {
+      const questions = getActiveQuestions();
+      const q = questions[appState.currentIndex];
+      if (!q) return;
+      const inputEl = document.getElementById(`short-answer-input`);
+      if (inputEl) appState.shortEntries[q.id] = inputEl.value;
+      appState.shortResults[q.id] = isCorrect;
+      renderMetrics();
+      renderNavigator();
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function handleShortKeydown(ev) {
+      if (ev.key === `Enter`) {
+        ev.preventDefault();
+        checkShortAnswer();
+      }
+    }
+
+    function navigateQuestion(delta) {
+      const questions = getActiveQuestions();
+      const next = appState.currentIndex + delta;
+      if (next < 0 || next >= questions.length) return;
+      appState.currentIndex = next;
+      renderNavigator();
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function jumpToQuestion(idx) {
+      const questions = getActiveQuestions();
+      if (idx < 0 || idx >= questions.length) return;
+      appState.currentIndex = idx;
+      appState.showingResults = false;
+      renderAll();
+      persistState();
+    }
+
+    function evaluateAllMcq() {
+      const questions = getActiveQuestions();
+      for (let i = 0; i < questions.length; i += 1) {
+        const q = questions[i];
+        if (typeof appState.mcqAnswers[q.id] === `number`) {
+          appState.mcqChecked[q.id] = true;
+        }
+      }
+    }
+
+    function finishAndShowResults() {
+      if (appState.format === `mcq`) {
+        evaluateAllMcq();
+      }
+      appState.showingResults = true;
+      renderAll();
+      persistState();
+    }
+
+    function showResultsView() {
+      if (appState.showingResults) {
+        returnToQuiz();
+        return;
+      }
+      finishAndShowResults();
+    }
+
+    function returnToQuiz() {
+      appState.showingResults = false;
+      renderAll();
+      persistState();
+    }
+
+    function getIndicativeGrade(pct) {
+      if (pct >= 88) return `Odličan (5) — iznad 88%`;
+      if (pct >= 74) return `Vrlo dobar (4) — 74% do 87%`;
+      if (pct >= 58) return `Dobar (3) — 58% do 73%`;
+      if (pct >= 40) return `Dovoljan (2) — 40% do 57%`;
+      return `Nedovoljan (1) — ispod 40%`;
+    }
+
+    function renderResults() {
+      const questions = getActiveQuestions();
+      const total = questions.length;
+      let answered = 0;
+      let correct = 0;
+      let wrongCount = 0;
+
+      const topicStats = {
+        politika: { total: 0, correct: 0 },
+        kultura: { total: 0, correct: 0 },
+        pravna: { total: 0, correct: 0 },
+        civilno: { total: 0, correct: 0 }
+      };
+
+      for (let i = 0; i < questions.length; i += 1) {
+        const q = questions[i];
+        if (topicStats[q.tema]) topicStats[q.tema].total += 1;
+
+        if (appState.format === `mcq`) {
+          const ans = appState.mcqAnswers[q.id];
+          if (typeof ans === `number`) {
+            answered += 1;
+            if (ans === q.tocan) {
+              correct += 1;
+              if (topicStats[q.tema]) topicStats[q.tema].correct += 1;
+            } else {
+              wrongCount += 1;
+            }
+          }
+        } else {
+          const res = appState.shortResults[q.id];
+          if (typeof res === `boolean`) {
+            answered += 1;
+            if (res) {
+              correct += 1;
+              if (topicStats[q.tema]) topicStats[q.tema].correct += 1;
+            } else {
+              wrongCount += 1;
+            }
+          }
+        }
+      }
+
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const unanswered = total - answered;
+
+      const elBig = document.getElementById(`res-score-big`);
+      const elDetail = document.getElementById(`res-score-detail`);
+      const elGrade = document.getElementById(`res-grade-badge`);
+      const elBreakdown = document.getElementById(`res-topic-breakdown`);
+      const btnRetryWrong = document.getElementById(`btn-retry-wrong`);
+
+      if (elBig) elBig.textContent = `${correct} / ${total}`;
+      if (elDetail) elDetail.textContent = `Uspješnost: ${pct}% · Odgovoreno: ${answered} · Neodgovoreno: ${unanswered}`;
+      if (elGrade) elGrade.textContent = `Okvirna ocjena: ${getIndicativeGrade(pct)}`;
+
+      if (btnRetryWrong) {
+        if (wrongCount > 0) {
+          btnRetryWrong.classList.remove(`hidden`);
+          btnRetryWrong.textContent = `Ponovi netočna pitanja (${wrongCount})`;
+        } else {
+          btnRetryWrong.classList.add(`hidden`);
+        }
+      }
+
+      if (elBreakdown) {
+        elBreakdown.innerHTML = ``;
+        const keys = [`politika`, `kultura`, `pravna`, `civilno`];
+        for (let k = 0; k < keys.length; k += 1) {
+          const key = keys[k];
+          const ts = topicStats[key];
+          if (ts.total === 0) continue;
+          const tPct = Math.round((ts.correct / ts.total) * 100);
+
+          const row = document.createElement(`div`);
+          row.className = `topic-bar-row`;
+
+          const head = document.createElement(`div`);
+          head.className = `topic-bar-head`;
+
+          const nameSpan = document.createElement(`span`);
+          nameSpan.className = `topic-bar-name`;
+          nameSpan.textContent = TOPIC_LABELS[key];
+
+          const statSpan = document.createElement(`span`);
+          statSpan.className = `topic-bar-stat`;
+          statSpan.textContent = `${ts.correct} / ${ts.total} (${tPct}%)`;
+
+          head.appendChild(nameSpan);
+          head.appendChild(statSpan);
+
+          const track = document.createElement(`div`);
+          track.className = `topic-bar-track`;
+
+          const fill = document.createElement(`div`);
+          fill.className = `topic-bar-fill ${TOPIC_FILL_CLASSES[key]}`;
+          fill.style.width = `${tPct}%`;
+
+          track.appendChild(fill);
+          row.appendChild(head);
+          row.appendChild(track);
+          elBreakdown.appendChild(row);
+        }
+      }
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById(`review-list`);
+      const filterEl = document.getElementById(`select-review-filter`);
+      const metaEl = document.getElementById(`review-count-meta`);
+      if (!container) return;
+
+      const filterVal = filterEl ? filterEl.value : `all`;
+      const questions = getActiveQuestions();
+      container.innerHTML = ``;
+      let shown = 0;
+
+      for (let i = 0; i < questions.length; i += 1) {
+        const q = questions[i];
+        let state = `unanswered`;
+        let userAnswerText = `Nije odgovoreno`;
+        let correctAnswerText = ``;
+
+        if (appState.format === `mcq`) {
+          const ans = appState.mcqAnswers[q.id];
+          correctAnswerText = `${LETTERS[q.tocan]}: ${q.opcije[q.tocan]}`;
+          if (typeof ans === `number`) {
+            userAnswerText = `${LETTERS[ans]}: ${q.opcije[ans]}`;
+            state = ans === q.tocan ? `correct` : `wrong`;
+          }
+        } else {
+          const res = appState.shortResults[q.id];
+          const txt = appState.shortEntries[q.id] || ``;
+          correctAnswerText = q.odgovor;
+          if (typeof res === `boolean`) {
+            userAnswerText = txt.trim().length > 0 ? txt : `(prazno)`;
+            state = res ? `correct` : `wrong`;
+          }
+        }
+
+        if (filterVal !== `all` && filterVal !== state) continue;
+        shown += 1;
+
+        const card = document.createElement(`article`);
+        card.className = `figure-card review-item is-${state}`;
+
+        const metaRow = document.createElement(`div`);
+        metaRow.className = `question-meta-left`;
+
+        const idxBadge = document.createElement(`span`);
+        idxBadge.className = `index-badge`;
+        idxBadge.textContent = i + 1 < 10 ? `0${i + 1}` : `${i + 1}`;
+
+        const topicTag = document.createElement(`span`);
+        topicTag.className = `topic-tag`;
+        topicTag.textContent = TOPIC_LABELS[q.tema];
+
+        const chip = document.createElement(`span`);
+        chip.className = `status-chip`;
+        if (state === `correct`) {
+          chip.classList.add(`status-correct`);
+          chip.textContent = `Točno`;
+        } else if (state === `wrong`) {
+          chip.classList.add(`status-wrong`);
+          chip.textContent = `Netočno`;
+        } else {
+          chip.classList.add(`status-neutral`);
+          chip.textContent = `Neodgovoreno`;
+        }
+
+        metaRow.appendChild(idxBadge);
+        metaRow.appendChild(topicTag);
+        metaRow.appendChild(chip);
+
+        const title = document.createElement(`h3`);
+        title.className = `review-q-title`;
+        title.textContent = q.pitanje;
+
+        const answersWrap = document.createElement(`div`);
+        answersWrap.className = `review-answers`;
+
+        const userLine = document.createElement(`p`);
+        userLine.className = `review-ans-line`;
+        const userStrong = document.createElement(`span`);
+        userStrong.className = state === `correct` ? `txt-correct` : (state === `wrong` ? `txt-wrong` : `txt-muted`);
+        userStrong.textContent = userAnswerText;
+        userLine.appendChild(document.createTextNode(`Vaš odgovor: `));
+        userLine.appendChild(userStrong);
+        answersWrap.appendChild(userLine);
+
+        if (state !== `correct`) {
+          const correctLine = document.createElement(`p`);
+          correctLine.className = `review-ans-line`;
+          const corrStrong = document.createElement(`span`);
+          corrStrong.className = `txt-correct`;
+          corrStrong.textContent = correctAnswerText;
+          correctLine.appendChild(document.createTextNode(`Točan odgovor: `));
+          correctLine.appendChild(corrStrong);
+          answersWrap.appendChild(correctLine);
+        }
+
+        const expl = document.createElement(`p`);
+        expl.className = `feedback-body`;
+        expl.textContent = q.obrazlozenje;
+
+        card.appendChild(metaRow);
+        card.appendChild(title);
+        card.appendChild(answersWrap);
+        card.appendChild(expl);
+        container.appendChild(card);
+      }
+
+      if (shown === 0) {
+        const empty = document.createElement(`div`);
+        empty.className = `figure-card`;
+        empty.textContent = `Nema pitanja koja odgovaraju odabranom filtru pregleda.`;
+        container.appendChild(empty);
+      }
+
+      if (metaEl) metaEl.textContent = `${shown} stavki`;
+    }
+
+    function practiceWrongOnly() {
+      const questions = getActiveQuestions();
+      const wrongIds = [];
+      for (let i = 0; i < questions.length; i += 1) {
+        const q = questions[i];
+        if (appState.format === `mcq`) {
+          const ans = appState.mcqAnswers[q.id];
+          if (typeof ans === `number` && ans !== q.tocan) {
+            wrongIds.push(q.id);
+            delete appState.mcqAnswers[q.id];
+            delete appState.mcqChecked[q.id];
+          }
+        } else {
+          if (appState.shortResults[q.id] === false) {
+            wrongIds.push(q.id);
+            delete appState.shortResults[q.id];
+          }
+        }
+      }
+      if (wrongIds.length === 0) return;
+      buildActiveIds(wrongIds);
+      appState.showingResults = false;
+      setNotice(`Pokrenuto ponavljanje ${wrongIds.length} netočnih pitanja.`);
+      renderAll();
+      persistState();
+    }
+
+    function changeFormat(val) {
+      appState.format = val === `short` ? `short` : `mcq`;
+      appState.showingResults = false;
+      buildActiveIds();
+      renderAll();
+      persistState();
+    }
+
+    function applyFilters() {
+      const selTopic = document.getElementById(`select-topic`);
+      const selCount = document.getElementById(`select-count`);
+      if (selTopic) appState.topic = selTopic.value;
+      if (selCount) appState.count = selCount.value;
+      appState.showingResults = false;
+      buildActiveIds();
+      renderAll();
+      persistState();
+    }
+
+    function changeEvalMode(val) {
+      appState.evalMode = val === `exam` ? `exam` : `instant`;
+      if (appState.evalMode === `instant`) {
+        evaluateAllMcq();
+      }
+      renderAll();
+      persistState();
+    }
+
+    function toggleShuffle() {
+      appState.shuffled = !appState.shuffled;
+      appState.showingResults = false;
+      buildActiveIds();
+      setNotice(appState.shuffled ? `Redoslijed pitanja je izmiješan.` : `Vraćen je izvorni redoslijed pitanja.`);
+      renderAll();
+      persistState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klikni ponovno za potvrdu`;
+        setNotice(`Kliknite još jednom za brisanje svih odgovora.`);
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Resetiraj napredak`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Resetiraj napredak`;
+      appState.mcqAnswers = {};
+      appState.mcqChecked = {};
+      appState.shortEntries = {};
+      appState.shortResults = {};
+      appState.bestStreak = 0;
+      appState.showingResults = false;
+      buildActiveIds();
+      setNotice(`Svi odgovori i rezultati su resetirani.`);
+      renderAll();
+      persistState();
+    }
+
+    function setNotice(msg) {
+      const el = document.getElementById(`status-notice`);
+      if (el) el.textContent = msg;
+    }
+
+    function csvEscape(text) {
+      return `"${String(text || ``).replace(/"/g, `""`)}"`;
+    }
+
+    function exportResultsCsv() {
+      const questions = getActiveQuestions();
+      const rows = [[`Br.`, `Tema`, `Pitanje`, `Vaš odgovor`, `Točan odgovor`, `Status`].join(`,`)];
+
+      for (let i = 0; i < questions.length; i += 1) {
+        const q = questions[i];
+        let userAns = `Nije odgovoreno`;
+        let corrAns = ``;
+        let status = `Neodgovoreno`;
+
+        if (appState.format === `mcq`) {
+          const ans = appState.mcqAnswers[q.id];
+          corrAns = `${LETTERS[q.tocan]}: ${q.opcije[q.tocan]}`;
+          if (typeof ans === `number`) {
+            userAns = `${LETTERS[ans]}: ${q.opcije[ans]}`;
+            status = ans === q.tocan ? `Točno` : `Netočno`;
+          }
+        } else {
+          const res = appState.shortResults[q.id];
+          corrAns = q.odgovor;
+          if (typeof res === `boolean`) {
+            userAns = appState.shortEntries[q.id] || ``;
+            status = res ? `Točno` : `Netočno`;
+          }
+        }
+
+        rows.push([
+          i + 1,
+          csvEscape(TOPIC_LABELS[q.tema]),
+          csvEscape(q.pitanje),
+          csvEscape(userAns),
+          csvEscape(corrAns),
+          csvEscape(status)
+        ].join(`,`));
+      }
+
+      const csvContent = `\uFEFF${rows.join(`\n`)}`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `pig_matura_rezultati.csv`
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `pig_matura_rezultati.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    document.addEventListener(`keydown`, function (ev) {
+      if (appState.showingResults) return;
+      const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : ``;
+      if (activeTag === `input` || activeTag === `select` || activeTag === `textarea`) return;
+
+      if (ev.key === `ArrowLeft`) {
+        ev.preventDefault();
+        navigateQuestion(-1);
+      } else if (ev.key === `ArrowRight`) {
+        ev.preventDefault();
+        navigateQuestion(1);
+      } else if (appState.format === `mcq`) {
+        const upper = ev.key.toUpperCase();
+        const keyMap = { A: 0, B: 1, C: 2, D: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+        if (Object.prototype.hasOwnProperty.call(keyMap, upper)) {
+          selectMcqOption(keyMap[upper]);
+        }
+      }
+    });
+
+    async function initApp() {
+      buildActiveIds();
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          applyRestoredState(saved);
+        } catch (err) {
+          /* Start fresh if state load fails */
+        }
+      }
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
